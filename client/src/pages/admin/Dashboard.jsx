@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { assets, dashboard_data } from '../../assets/assets'
 import BlogTableItem from '../../components/admin/BlogTableItem'
+import { use } from 'react'
+import { useAppContext } from '../../context/AppContext'
 
 const Dashboard = () => {
 
@@ -11,8 +13,14 @@ const Dashboard = () => {
     recentBlogs:[]
   })
 
+  const {axios} = useAppContext()
   const fetchDashboardData = async()=>{
-    setDashboardData(dashboard_data)
+    try {
+       const {data} = await axios.get('/api/admin/dashboard')
+       data.success ? setDashboardData(data.dashboardData):toast.error(data.message)
+    } catch (error) {
+      toast.error(error.message)
+    }
   }
 
   useEffect(()=>{
