@@ -73,7 +73,11 @@ const fetchComments = async () => {
         <p className='inline-block py-1 px-4 rounded-full md-6 border text-sm border-primary/35 bg-primary/5 font-medium text-primary'>Michael Brown</p>
       </div>
       <div className='mx-5 max-w-5xl md:mx-auto my-10 mt-6'>
-        <img src={data.image} alt="" className='rounded-3xl mb-5'/>
+        <img 
+  src={data.image} 
+  alt="" 
+   className="mx-auto block w-full max-w-3xl h-100 object-cover rounded-lg shadow-md"
+/>
 
         <div className='rich-text max-w-3xl mx-auto' dangerouslySetInnerHTML={{__html:data.description}}></div>
 {/* comment */}
